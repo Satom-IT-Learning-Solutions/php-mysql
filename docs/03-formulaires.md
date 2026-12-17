@@ -6,7 +6,7 @@
 
 ## Etapes guidees
 
-1. Creez `recherche.php` avec un formulaire HTML qui demande un mot-cle. Utilisez `method="get"` et `name="q"` sur le champ.
+1. Ouvrez `starters/ex-03/recherche.php`. Lancez PHP depuis la racine avec `php -S 127.0.0.1:8000 -t starters`, puis ouvrez `http://127.0.0.1:8000/ex-03/recherche.php`.
 2. Faites pointer le formulaire vers `recherche.php`. Soumettez une recherche et observez l'URL : quelle information y apparait ?
 3. Dans PHP, verifiez avec `isset($_GET["q"])` que le champ a ete transmis. Utilisez `trim()` pour retirer les espaces au debut et a la fin.
 4. Si le mot-cle est vide, affichez un message demandant une saisie. Sinon, affichez le mot-cle recherche.

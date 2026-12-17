@@ -25,6 +25,90 @@ A la fin du parcours, vous pourrez :
 3. Gardez un navigateur, un editeur de code et un terminal ouverts. Prenez des notes sur les erreurs rencontrees.
 4. Pour chaque exercice, lisez les etapes dans l'ordre, testez chaque petite modification, puis repondez aux questions de reflexion.
 
+## Creer votre copie du cours
+
+Si le depot est configure comme modele GitHub :
+
+1. Cliquez sur **Use this template**, puis sur **Create a new repository**.
+2. Choisissez un nom comme `php-mysql-prenom-nom` ou demandez le nom attendu par l'enseignant.
+3. Conservez une copie privee si votre enseignant vous demande de ne pas publier votre travail.
+4. Ouvrez votre nouveau depot sur GitHub et cliquez sur **Code**, puis copiez son URL HTTPS.
+5. Dans un terminal, clonez votre copie :
+
+   ```bash
+   git clone https://github.com/VOTRE-COMPTE/php-mysql-prenom-nom.git
+   cd php-mysql-prenom-nom
+   ```
+
+Si GitHub demande une authentification, suivez les instructions de connexion proposees par votre environnement. Un fork peut remplacer le modele uniquement si l'enseignant a autorise cette methode.
+
+Avant de modifier un fichier, verifiez que le depot contient bien ses fichiers :
+
+```bash
+git status
+php -v
+```
+
+## Demarrage local rapide
+
+Depuis la racine du depot :
+
+```bash
+php -v
+php -S 127.0.0.1:8000 -t starters
+```
+
+Gardez ce terminal ouvert. Dans un navigateur, ouvrez ensuite
+`http://127.0.0.1:8000/ex-01/`.
+
+Pour les exercices PHP sans navigateur, lancez les verifications depuis la racine du depot :
+
+```bash
+./tests/check-ex-01.sh
+./tests/check-ex-02.sh
+```
+
+Les serveurs web locaux ne donnent pas acces a MySQL automatiquement : installez ensuite MariaDB/MySQL comme indique dans l'exercice 0.
+
+### Lire les resultats
+
+Les starters peuvent volontairement contenir des zones `TODO`.
+
+- `[TEST] Reussi` confirme que le comportement teste est obtenu.
+- `[TEST] Echec` indique l'attendu, l'observe et la prochaine piste a verifier.
+- Une erreur `php -l` signale une erreur de syntaxe PHP.
+- Un message de navigateur comme `Warning` ou `Fatal error` doit etre recherche dans la console du serveur avant de modifier plusieurs fichiers.
+
+Ne copiez pas une solution complete pour contourner un test : predit, executez, investiguez, modifiez puis creez.
+
+## Faire et envoyer des commits
+
+Travaillez petitement. A la fin d'un jalon reussi ou lorsque l'exercice indique un point de commit :
+
+```bash
+git status
+git add starters/ex-02/catalogue.php
+git diff --cached
+git commit -m "ex-02: modification et creation"
+git push
+```
+
+Exemples de commits pour les premiers exercices :
+
+```bash
+git commit -m "ex-01: premiere page PHP"
+git commit -m "ex-02: fonctions du catalogue"
+git commit -m "ex-03: formulaire valide"
+```
+
+Ne commitez jamais `.env`, `config/database.local.php`, une sauvegarde SQL, un mot de passe, un jeton ou une vraie adresse personnelle. Les fichiers locaux sont deja partiellement ignores par `.gitignore`, mais un secret apparent dans `git status` doit etre retire avant le commit.
+
+Pour verifier votre historique sans noter les autres utilisations :
+
+```bash
+git --no-pager log --oneline -5
+```
+
 Les exercices sont progressifs : ils construisent ensemble une petite application de catalogue de produits. Les solutions completes ne sont pas fournies ; les criteres de reussite et indices servent a verifier votre travail sans court-circuiter l'apprentissage.
 
 ## Format commun des exercices
@@ -95,11 +179,13 @@ L'evaluation formative comprend aussi une courte tache pratique, un niveau de co
 ## Copier le cours et suivre les jalons
 
 - Dans GitHub, utilisez **Use this template** pour creer votre copie individuelle. Si votre enseignant gere une organisation, il pourra aussi creer un depot prive depuis ce modele et vous donner acces.
-- Conservez le depot prive si les consignes de votre cours l'exigent ou si votre travail contient des informations confidentielles. Ne placez aucun secret, mot de passe ou donnée personnelle dans les fichiers, les issues ou les messages de commit.
+- Conservez le depot prive si les consignes de votre cours l'exigent ou si votre travail contient des informations confidentielles.
 - Faites un commit aux jalons importants, puis envoyez-le avec `git push`.
-- Consultez l'onglet **Actions** pour lire le resultat du jalon `ex-02`. Chaque echec indique l'attendu, l'observe et la prochaine piste a verifier ; il ne fournit pas la solution complete.
+- Les tests locaux sont les memes sources que le workflow GitHub Actions. Apres `git push`, ouvrez l'onglet **Actions** de votre copie.
+- Attendez la fin des jobs puis ouvrez `ex-01` ou `ex-02`. Un echec indique l'attendu, l'observe et une piste ; il ne fournit pas la solution complete.
+- Un test local vert ne garantit pas que PHP/MySQL soit configure sur GitHub : les exercices bases sur une base locale seront verifies localement et avec les jalons definis par l'enseignant.
 - Le nom commun `ex-02` permet a l'enseignant de reperer le resultat du jalon. Le nombre de commits et leur volume ne sont pas une mesure d'apprentissage.
-- Utilisez l'IA seulement selon les règles annoncees par l'enseignant. Indiquez dans votre billet de sortie toute aide utilisée (IA, pair ou documentation). Expliquez vos choix et sachez expliquer, déboguer ou adapter votre travail : l'historique Git ne permet pas d'évaluer seul la compréhension.
+- Utilisez l'IA seulement selon les regles annoncees par l'enseignant. Indiquez dans votre billet de sortie toute aide utilisee (IA, pair ou documentation). Expliquez vos choix et sachez expliquer, deboguer ou adapter votre travail : l'historique Git ne permet pas d'evaluer seul la comprehension.
 
 ## Suivi pédagogique
 

@@ -10,6 +10,34 @@
 - Un navigateur web et Visual Studio Code.
 - XAMPP, qui fournit Apache, PHP, MySQL/MariaDB et phpMyAdmin.
 
+## Demarrage rapide sur Linux
+
+Cette installation utilise PHP sans Apache pour les exercices PHP qui ne contactent pas encore MySQL.
+
+```bash
+php -v
+php -m
+php -S 127.0.0.1:8000 -t .
+```
+
+Ouvrez `http://127.0.0.1:8000/` dans le navigateur. Sur Ubuntu/Debian, installez PHP et les modules suivants si une commande manque :
+
+```bash
+sudo apt update
+sudo apt install php-cli php-mysql mariadb-server mariadb-client
+sudo systemctl start mariadb
+sudo mariadb
+```
+
+Dans `mariadb`, la verification minimale peut etre executee avec :
+
+```sql
+SELECT VERSION();
+EXIT;
+```
+
+L'adresse habituelle pour PDO est `127.0.0.1`, avec un utilisateur local cree par l'enseignant ou l'utilisateur du laboratoire. Ne copiez jamais un mot de passe personnel dans le depot.
+
 Telechargez XAMPP depuis [apachefriends.org](https://www.apachefriends.org/). Prenez une version recente qui inclut PHP 8.x. Sur macOS ou Linux, XAMPP est une option ; vous pouvez aussi utiliser les paquets PHP/MySQL de votre systeme, mais les commandes d'installation dependent de la distribution. Demandez a l'enseignant de valider cette variante.
 
 ## Etapes guidees

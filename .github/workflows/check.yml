@@ -8,6 +8,24 @@ permissions:
   contents: read
 
 jobs:
+  ex-01:
+    name: ex-01
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Executer les tests du jalon ex-01
+        run: ./tests/check-ex-01.sh
+
   ex-02:
     name: ex-02
     runs-on: ubuntu-latest

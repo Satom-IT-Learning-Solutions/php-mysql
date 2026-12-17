@@ -8,14 +8,19 @@
 
 ## Etapes guidees
 
-1. Dans le dossier de projet sous `htdocs`, creez `index.php` avec une structure HTML : `doctype`, `html`, `head`, `title` et `body`.
-2. Dans le corps, ajoutez un titre `<h1>Mon catalogue</h1>` et un paragraphe expliquant le but de la page.
-3. Dans une zone PHP `<?php ... ?>`, declarez `$nomCours = "PHP & MySQL";`.
-4. Affichez cette variable dans un paragraphe. Vous pouvez utiliser `echo` ou sortir du mode PHP puis le reprendre.
-5. Ajoutez `$dateDuJour = date("d/m/Y");` et affichez la date.
-6. Creez `$visites = 3;`, puis affichez une phrase indiquant le nombre d'elements de demonstration. Faites varier la valeur et rechargez la page.
-7. Utilisez `var_dump($visites);` pour observer le type et la valeur. Retirez le debogage de la page finale.
-8. Dans le navigateur, faites **Afficher le code source**. Reperez le HTML genere et verifiez que le code PHP n'est pas transmis.
+1. Ouvrez `starters/ex-01/index.php`. Il contient une page minimale avec des emplacements `TODO`.
+2. Lancez le serveur depuis la racine du depot :
+   ```bash
+   php -S 127.0.0.1:8000 -t starters
+   ```
+   Puis ouvrez `http://127.0.0.1:8000/ex-01/`.
+3. Completez les valeurs et les affichages demandes dans le fichier, puis rechargez l'adresse.
+4. Utilisez `var_dump($visites);` pour observer le type et la valeur. Retirez le debogage de la page finale.
+5. Dans le navigateur, faites **Afficher le code source**. Reperez le HTML genere et verifiez que le code PHP n'est pas transmis.
+6. Verification locale :
+   ```bash
+   ./tests/check-ex-01.sh
+   ```
 
 ## A retenir
 
