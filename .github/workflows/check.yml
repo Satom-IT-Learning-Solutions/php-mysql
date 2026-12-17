@@ -1,60 +1,101 @@
-name: Verification PHP
+name: Vérification
+run-name: "Vérification ${{ github.ref_name }}"
 
+# Push d'une branche : vérification de la syntaxe de tous les fichiers PHP (reste vert même
+# si les exercices ne sont pas faits).
+# Push d'une étiquette ex-NN : tests de l'exercice NN uniquement.
 on:
   push:
+    branches: ["**"]
+    tags: ["ex-*"]
   workflow_dispatch:
 
+# Moindre privilège : le code des étudiants est exécuté, il ne doit rien pouvoir modifier.
 permissions:
   contents: read
 
+concurrency:
+  group: verification-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  ex-01:
-    name: ex-01
+  syntaxe:
+    name: Syntaxe PHP
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 5
     steps:
-      - name: Recuperer le depot
+      - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Installer PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: "8.2"
           coverage: none
 
-      - name: Executer les tests du jalon ex-01
-        run: ./tests/check-ex-01.sh
+      - name: Vérifier la syntaxe de tous les fichiers PHP
+        run: php outils/verifier-syntaxe.php
 
-  ex-02:
-    name: ex-02
+  exercice:
+    name: Tests de ${{ github.ref_name }}
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
+    # Base MySQL jetable, détruite à la fin du job.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_HOTE: 127.0.0.1
+      DB_PORT: "3306"
+      DB_UTILISATEUR: root
+      DB_MOT_DE_PASSE: ""
+
     steps:
-      - name: Recuperer le depot
+      - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Vérifier le nom de l'étiquette
+        id: jalon
+        shell: bash
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^ex-(0[1-9]|1[0-6])$ ]]; then
+            echo "[TEST] Nom d'étiquette inconnu : $GITHUB_REF_NAME"
+            echo "  Attendu : ex-01 à ex-16 (deux chiffres)."
+            echo "  Piste   : supprimez cette étiquette et posez la bonne (voir « Problèmes fréquents » dans le README)."
+            exit 1
+          fi
+          echo "suite=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Installer PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: "8.2"
+          extensions: mbstring, pdo_mysql
           coverage: none
+          tools: composer:v2
 
-      - name: Verifier la syntaxe PHP
-        run: find starters tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Installer PHPUnit
+        run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Executer les tests du jalon ex-02
-        run: ./tests/check-ex-02.sh
+      - name: Vérifier la syntaxe de tous les fichiers PHP
+        run: php outils/verifier-syntaxe.php
 
-  suivi:
-    name: suivi
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Recuperer le depot
-        uses: actions/checkout@v4
-
-      - name: Tester le rapport de suivi
-        run: python3 -m unittest -v tests/test_generer_suivi.py
+      - name: Lancer les tests de l'exercice
+        run: php vendor/bin/phpunit --testsuite "${{ steps.jalon.outputs.suite }}"

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Lancer les tests d'un exercice, depuis la racine du dépôt :
+      php vendor/bin/phpunit (option testsuite suivie du jalon, par exemple ex-02)
+  Indiquez toujours le jalon : chaque exercice se teste séparément.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         testdox="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         defaultTimeLimit="10"
+         enforceTimeLimit="false">
+    <testsuites>
+        <testsuite name="ex-01">
+            <directory>tests/01-premiere-page</directory>
+        </testsuite>
+        <testsuite name="ex-02">
+            <directory>tests/02-fonctions</directory>
+        </testsuite>
+        <testsuite name="ex-03">
+            <directory>tests/03-conditions</directory>
+        </testsuite>
+        <testsuite name="ex-04">
+            <directory>tests/04-tableaux-boucles</directory>
+        </testsuite>
+        <testsuite name="ex-05">
+            <directory>tests/05-echappement-html</directory>
+        </testsuite>
+        <testsuite name="ex-06">
+            <directory>tests/06-formulaire-get</directory>
+        </testsuite>
+        <testsuite name="ex-07">
+            <directory>tests/07-formulaire-post</directory>
+        </testsuite>
+        <testsuite name="ex-08">
+            <directory>tests/08-tables-sql</directory>
+        </testsuite>
+        <testsuite name="ex-09">
+            <directory>tests/09-requetes-sql</directory>
+        </testsuite>
+        <testsuite name="ex-10">
+            <directory>tests/10-modifier-sql</directory>
+        </testsuite>
+        <testsuite name="ex-11">
+            <directory>tests/11-pdo-connexion</directory>
+        </testsuite>
+        <testsuite name="ex-12">
+            <directory>tests/12-requetes-preparees</directory>
+        </testsuite>
+        <testsuite name="ex-13">
+            <directory>tests/13-pdo-modifier</directory>
+        </testsuite>
+        <testsuite name="ex-14">
+            <directory>tests/14-sessions</directory>
+        </testsuite>
+        <testsuite name="ex-15">
+            <directory>tests/15-connexion-utilisateur</directory>
+        </testsuite>
+        <testsuite name="ex-16">
+            <directory>tests/16-projet-final</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

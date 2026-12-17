@@ -1,0 +1,2 @@
+-- TODO 1 : le Stylo (id 2) vient d'être réapprovisionné : passez sa quantité à 20.
+--          Seule la ligne du Stylo doit changer.

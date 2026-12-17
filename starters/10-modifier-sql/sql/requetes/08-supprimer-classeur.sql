@@ -1,0 +1,1 @@
+-- TODO 2 : le Classeur (id 3) n'est plus vendu : supprimez sa ligne, et seulement elle.

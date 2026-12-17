@@ -1,0 +1,2 @@
+-- CRÉATION AUTONOME : l'Agenda (id 4) est soldé : baissez son prix de 10 %.
+--                     Calculez le nouveau prix à partir de l'ancien, dans la requête.

@@ -1,0 +1,3 @@
+-- CRÉATION AUTONOME : affichez le nom et le prix de tous les produits.
+-- Lancez-le depuis la racine du dépôt :
+--     php outils/sql.php starters/08-tables-sql/sql/requetes/01-tous-les-produits.sql

@@ -1,0 +1,2 @@
+-- TODO 4 : la valeur totale du stock (somme de prix × quantité pour tous les produits),
+--          dans une colonne nommée valeur.

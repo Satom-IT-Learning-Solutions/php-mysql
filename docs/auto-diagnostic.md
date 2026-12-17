@@ -1,226 +1,77 @@
-# Questionnaire de positionnement PHP & MySQL
+# Auto-diagnostic : par où commencer ?
 
-Ce questionnaire aide a choisir les notions a revoir avant ou pendant le parcours. Il ne note pas la valeur d'un etudiant : repondez sans aide et choisissez « Je ne sais pas encore » si necessaire.
+**Durée :** 30 minutes pour les questions, 15 minutes pour la tâche pratique. **Ce questionnaire n'est pas noté.** Il sert à repérer les exercices sur lesquels vous passerez plus de temps. Répondez **sans chercher** les réponses : « je ne sais pas » est une réponse utile.
 
-## Indiquez votre confiance
+## 1. Questions
 
-Pour guider vos revisions, indiquez votre niveau sans modifier votre score :
+Pour chaque question, notez votre réponse, puis votre **niveau de confiance** :
+1 = je devine, 2 = j'hésite, 3 = je suis sûr(e).
 
-| Theme | 1 - Je ne sais pas encore | 2 - J'ai besoin d'aide | 3 - Je peux faire avec un rappel | 4 - Je peux expliquer |
+| N° | Question | Votre réponse | Confiance (1 à 3) | Exercice concerné |
 |---|---|---|---|---|
-| HTML et fonctionnement Web | [ ] | [ ] | [ ] | [ ] |
-| Variables, conditions et boucles PHP | [ ] | [ ] | [ ] | [ ] |
-| Formulaires et echappement | [ ] | [ ] | [ ] | [ ] |
-| Tables, clefs et SQL | [ ] | [ ] | [ ] | [ ] |
-| PDO et requetes preparees | [ ] | [ ] | [ ] | [ ] |
-| Sessions et mots de passe | [ ] | [ ] | [ ] | [ ] |
+| 1 | Un fichier `index.php` contient `<h1><?= $titre ?></h1>`. Que reçoit le navigateur : ce texte tel quel, ou autre chose ? | | | [01](01-premiere-page.md) |
+| 2 | Quelle est la différence entre `$prix = 3.2;` et `$prix = "3.2";` ? | | | [01](01-premiere-page.md) |
+| 3 | Que retourne une fonction déclarée `function f(int $n): int { return $n + 1; }` quand on l'appelle avec `f(4)` ? | | | [02](02-fonctions.md) |
+| 4 | Que vaut `"Prix : " . "3,20 €"` ? | | | [02](02-fonctions.md) |
+| 5 | Avec `if ($q <= 0) { ... } elseif ($q <= 5) { ... } else { ... }`, quel bloc s'exécute pour `$q = 5` ? | | | [03](03-conditions.md) |
+| 6 | Comment lire le prix rangé dans `$produit = ['nom' => 'Cahier', 'prix' => 3.2];` ? | | | [04](04-tableaux-boucles.md) |
+| 7 | Combien de fois s'exécute le bloc de `foreach ([2, 3, 5] as $n) { ... }` ? | | | [04](04-tableaux-boucles.md) |
+| 8 | Pourquoi afficher un nom de produit avec `htmlspecialchars` plutôt que directement ? | | | [05](05-echappement-html.md) |
+| 9 | Un formulaire de recherche en GET envoie le champ `q`. Où PHP range-t-il sa valeur, et que se passe-t-il si on lit `$_GET['q']` alors que le formulaire n'a pas été envoyé ? | | | [06](06-formulaire-get.md) |
+| 10 | Un champ HTML porte l'attribut `required`. Faut-il quand même vérifier en PHP qu'il n'est pas vide ? Pourquoi ? | | | [07](07-formulaire-post.md) |
+| 11 | Dans une table, à quoi sert une clé primaire `id INT AUTO_INCREMENT PRIMARY KEY` ? | | | [08](08-tables-sql.md) |
+| 12 | Écrivez la requête SQL qui affiche le nom des produits dont le prix est inférieur à 5, du moins cher au plus cher. | | | [09](09-requetes-sql.md) |
+| 13 | Que fait `UPDATE produits SET prix = 2;` sur une table de 5 produits ? | | | [10](10-modifier-sql.md) |
+| 14 | Que faut-il à PHP pour envoyer une requête à MySQL ? Citez l'outil (l'extension) utilisé dans ce cours. | | | [11](11-pdo-connexion.md) |
+| 15 | Pourquoi est-il dangereux d'écrire `"... WHERE nom LIKE '%" . $motCle . "%'"` avec un mot-clé saisi par un visiteur ? | | | [12](12-requetes-preparees.md) |
+| 16 | Une page de suppression peut-elle être déclenchée par un simple lien `supprimer.php?id=3` ? Pourquoi ? | | | [13](13-pdo-modifier.md) |
+| 17 | Deux pages PHP différentes peuvent-elles partager une variable ? Si oui, avec quel mécanisme ? | | | [14](14-sessions.md) |
+| 18 | Faut-il enregistrer le mot de passe d'un utilisateur tel quel dans la base ? Sinon, que stocke-t-on ? | | | [15](15-connexion-utilisateur.md) |
 
-Cette indication est personnelle : elle sert a choisir les notions a revoir, pas a attribuer une note.
+## 2. Tâche pratique (15 minutes)
 
-## Tache pratique courte
+Sans aide, dans un fichier `essai.html` que vous ne commiterez pas, écrivez une page HTML qui contient :
 
-Sans copier une correction :
+1. un titre de niveau 1 « Ma bibliothèque » ;
+2. une liste à puces de trois livres ;
+3. un formulaire avec un champ texte nommé `titre`, son étiquette `<label>` et un bouton « Ajouter ».
 
-1. Ecrivez en PHP trois valeurs : un nombre entier, un prix decimal et un booleen.
-2. Utilisez une condition pour afficher « stock disponible » uniquement si la quantite est strictement positive.
-3. Ecrivez une requete SQL qui selectionne les produits dont le prix est superieur ou egal a 10, tries du plus cher au moins cher.
+Ouvrez la page dans le navigateur. Vérifiez vous-même : le titre, la liste et le formulaire s'affichent ; cliquer sur l'étiquette place le curseur dans le champ ; le bouton recharge la page en ajoutant `?titre=...` à l'adresse.
 
-Verifiez par vous-meme :
+- Si vous avez réussi seul en moins de 15 minutes : vos prérequis HTML sont acquis.
+- Sinon : avant l'exercice 01, revoyez [les bases HTML de W3Schools](https://www.w3schools.com/html/) (titres, listes, formulaires). Le parcours suppose ces balises connues.
 
-- [ ] Chaque valeur a un type adapte.
-- [ ] La condition utilise `> 0`.
-- [ ] La requete utilise `WHERE` et `ORDER BY`.
-- [ ] Vous pouvez expliquer une ligne de chaque reponse.
+## 3. Lire vos résultats
 
-## Questions
+Comparez vos réponses avec le corrigé ci-dessous, **après** avoir tout rempli. Pour chaque question, appliquez **une seule** des trois règles suivantes, selon votre réponse et votre confiance :
 
-**1. Quel est le role principal de HTML ?**
+| Votre réponse | Confiance | Que faire dans l'exercice concerné |
+|---|---|---|
+| Fausse, incomplète ou « je ne sais pas » | 1, 2 ou 3 | Suivez l'exercice en entier, lisez « La notion en bref » avant de commencer, et ouvrez les indices un par un dès que vous bloquez plus de 10 minutes. Si votre confiance était 3, notez cette surprise dans le billet de sortie : c'est une idée reçue à corriger. |
+| Juste | 1 ou 2 | Suivez l'exercice normalement : la notion est en train de s'installer. |
+| Juste | 3 | Suivez l'exercice normalement, puis faites le défi facultatif de la section 8. |
 
-- A. Gerer une base de donnees
-- B. Structurer le contenu d'une page
-- C. Executer du code cote serveur
-- D. Mettre en forme les couleurs
+Gardez cette page : vous pourrez refaire le questionnaire à mi-parcours (après l'exercice 08) pour mesurer vos progrès.
 
-**2. Que se passe-t-il quand le navigateur demande une page PHP a un serveur configure ?**
+<details><summary>Corrigé (à ouvrir après avoir tout rempli)</summary>
 
-- A. Le navigateur execute le PHP directement
-- B. Le serveur execute PHP et renvoie une reponse, souvent HTML
-- C. MySQL transforme le PHP en CSS
-- D. Le fichier PHP est toujours telecharge tel quel
+1. Autre chose : le serveur exécute le PHP et le navigateur reçoit `<h1>` suivi de la **valeur** de `$titre`. Il ne voit jamais `<?=` ni `$titre`.
+2. `3.2` est un nombre décimal (`float`) ; `"3.2"` est un texte (`string`) qui ressemble à un nombre.
+3. `5`.
+4. `"Prix : 3,20 €"` : le point colle les deux textes.
+5. Le bloc du `elseif` : `5 <= 0` est faux, `5 <= 5` est vrai.
+6. `$produit['prix']`.
+7. Trois fois, une par élément.
+8. Si le nom contient des balises (`<b>`, `<script>`), le navigateur les interpréterait : risque de faille XSS. `htmlspecialchars` les fait afficher comme du texte.
+9. Dans `$_GET['q']`. Si le formulaire n'a pas été envoyé, la clé n'existe pas : PHP affiche l'avertissement `Undefined array key "q"`. On écrit `$_GET['q'] ?? ''`.
+10. Oui : `required` se contourne facilement depuis le navigateur. Seule la validation côté serveur est fiable.
+11. À identifier chaque ligne sans ambiguïté ; MySQL la numérote tout seul (1, 2, 3…).
+12. `SELECT nom FROM produits WHERE prix < 5 ORDER BY prix ASC;`
+13. Il met le prix de **tous** les produits à 2, faute de `WHERE`.
+14. Une connexion ; dans ce cours, l'extension **PDO**.
+15. Le texte saisi devient une partie de la requête SQL : une apostrophe la fait planter, et un visiteur peut en changer le sens (injection SQL). Il faut une requête préparée.
+16. Non : un lien (GET) peut être suivi par un robot, un aperçu ou un simple clic involontaire. Une suppression passe par un formulaire POST.
+17. Oui, avec une **session** (`session_start()` et `$_SESSION`).
+18. Non : on stocke son **hachage**, obtenu avec `password_hash`, et on le vérifie avec `password_verify`.
 
-**3. Quelle syntaxe declare une variable PHP ?**
-
-- A. `nom = "Ada";`
-- B. `$nom = "Ada";`
-- C. `var nom := "Ada";`
-- D. `#nom = "Ada";`
-
-**4. Quel type correspond a `true` ou `false` ?**
-
-- A. Chaine
-- B. Entier
-- C. Booleen
-- D. Tableau
-
-**5. Quelle structure permet de choisir entre plusieurs comportements selon une condition ?**
-
-- A. `if / elseif / else`
-- B. `foreach`
-- C. `echo`
-- D. `include`
-
-**6. Quelle boucle convient bien pour parcourir chaque element d'un tableau ?**
-
-- A. `foreach`
-- B. `switch`
-- C. `try`
-- D. `return`
-
-**7. A quoi sert principalement une fonction ?**
-
-- A. A repeter du code sans le regrouper
-- B. A regrouper une operation reutilisable avec des parametres et eventuellement un resultat
-- C. A creer une table SQL
-- D. A demarrer Apache
-
-**8. Que permet un tableau associatif PHP ?**
-
-- A. Relier une valeur a une cle nommee
-- B. Creer automatiquement une table MySQL
-- C. Envoyer une requete HTTP
-- D. Remplacer une fonction
-
-**9. Quelle superglobale contient les champs d'un formulaire envoye en POST ?**
-
-- A. `$_GET`
-- B. `$_POST`
-- C. `$_SESSION`
-- D. `$_SERVER["SQL"]`
-
-**10. Pourquoi valider un formulaire cote serveur ?**
-
-- A. Parce que le navigateur peut etre contourne ou envoyer des donnees inattendues
-- B. Pour rendre la page plus coloree
-- C. Pour remplacer HTML
-- D. Parce que POST valide automatiquement tous les champs
-
-**11. A quoi sert `htmlspecialchars()` lors de l'affichage d'une valeur dans du HTML ?**
-
-- A. A chiffrer le mot de passe
-- B. A echapper les caracteres speciaux HTML
-- C. A creer un utilisateur MySQL
-- D. A valider une adresse courriel
-
-**12. Que represente une table dans une base relationnelle ?**
-
-- A. Un ensemble structure de lignes et de colonnes
-- B. Une page HTML
-- C. Une session PHP
-- D. Un fichier CSS
-
-**13. Quel est le role d'une cle primaire ?**
-
-- A. Identifier de maniere unique chaque ligne
-- B. Trier automatiquement toutes les tables
-- C. Chiffrer la base
-- D. Stocker uniquement des mots de passe
-
-**14. Quelle instruction SQL lit des lignes ?**
-
-- A. `SELECT`
-- B. `INSERT`
-- C. `DELETE`
-- D. `CREATE`
-
-**15. Quel risque presente `DELETE FROM produits;` sans condition ?**
-
-- A. Il peut supprimer toutes les lignes de la table
-- B. Il supprime uniquement la premiere ligne
-- C. Il affiche la table
-- D. Il ajoute un produit
-
-**16. Quelle interface PHP est utilisee dans ce parcours pour acceder a MySQL ?**
-
-- A. PDO
-- B. CSS
-- C. DOM
-- D. FTP
-
-**17. Comment transmettre une valeur utilisateur a une requete PDO ?**
-
-- A. En concatenant directement le texte utilisateur dans SQL
-- B. Avec une requete preparee et des parametres
-- C. En renommant le champ HTML
-- D. En l'ajoutant dans un commentaire SQL
-
-**18. A quoi sert `password_hash()` ?**
-
-- A. A enregistrer un mot de passe en clair
-- B. A produire un hachage adapte au stockage d'un mot de passe
-- C. A recuperer le mot de passe original
-- D. A ouvrir une session MySQL
-
-**19. Que faut-il faire pour utiliser les sessions PHP ?**
-
-- A. Appeler `session_start()` avant d'envoyer du contenu
-- B. Creer une table CSS
-- C. Appeler `session_end()` a chaque page
-- D. Placer toutes les valeurs dans l'URL
-
-**20. Quelle affirmation sur POST est correcte ?**
-
-- A. POST chiffre automatiquement les donnees
-- B. POST ne chiffre pas les donnees ; HTTPS protege le transport
-- C. POST rend toute requete SQL sure
-- D. POST remplace la validation serveur
-
-## Reponses et explications
-
-| Question | Reponse | Pourquoi |
-|---:|:---:|---|
-| 1 | B | HTML structure le contenu ; CSS le presente. |
-| 2 | B | Le serveur execute PHP avant de renvoyer sa reponse. |
-| 3 | B | Les variables PHP commencent par `$`. |
-| 4 | C | Un booleen vaut `true` ou `false`. |
-| 5 | A | `if`, `elseif` et `else` conditionnent l'execution. |
-| 6 | A | `foreach` parcourt directement les elements d'un tableau. |
-| 7 | B | Une fonction encapsule une operation reutilisable. |
-| 8 | A | Les tableaux associatifs utilisent des cles nommees. |
-| 9 | B | Les donnees de formulaire POST sont dans `$_POST`. |
-| 10 | A | Le serveur doit traiter toute entree comme non fiable. |
-| 11 | B | L'echappement evite qu'une valeur soit interpretee comme du balisage HTML. |
-| 12 | A | Une table organise les donnees en lignes et colonnes. |
-| 13 | A | La cle primaire distingue chaque ligne. |
-| 14 | A | `SELECT` lit les donnees. |
-| 15 | A | Sans `WHERE`, toutes les lignes sont ciblees. |
-| 16 | A | PDO fournit une interface d'acces aux bases de donnees depuis PHP. |
-| 17 | B | Les parametres separent les donnees de la commande SQL. |
-| 18 | B | Le hachage est concu pour le stockage ; on le verifie avec `password_verify()`. |
-| 19 | A | `session_start()` initialise ou reprend la session avant toute sortie. |
-| 20 | B | POST ne chiffre rien a lui seul ; TLS/HTTPS protege le transport. |
-
-## Interpretez votre resultat
-
-Comptez une bonne reponse par question ; les questions laissees sans reponse ne sont pas penalisees.
-
-- **0-7 :** consolidez les bases Web et logique. Reprenez les exercices 0, 1 et 2 lentement, puis refaites les questions 1 a 8.
-- **8-13 :** vous avez des reperes, mais certains fondamentaux restent a pratiquer. Faites les exercices 0 a 4 et ciblez les chapitres correspondant aux questions ratees.
-- **14-17 :** commencez le parcours complet ; passez plus de temps sur formulaires, SQL et PDO si les questions 9 a 17 vous ont pose probleme.
-- **18-20 :** vous pouvez avancer rapidement sur les bases, mais faites les exercices pratiques et les questions de reflexion ; le questionnaire ne mesure pas votre capacite a programmer une application.
-
-### Pistes par sujet
-
-- **1-2 :** exercice 0 et premiere partie de l'exercice 1.
-- **3-8 :** exercice 2 et les lecons W3Schools sur variables, conditions, boucles, fonctions et tableaux.
-- **9-11, 20 :** exercice 3 ; revoir GET/POST, validation et echappement.
-- **12-15 :** exercice 4 ; pratiquer les requetes SQL sur des donnees de test.
-- **16-17 :** exercice 5 ; revoir PDO et les requetes preparees.
-- **18-19 :** exercice 6 ; revoir hachage de mots de passe et sessions.
-- **Questions ratees dans plusieurs themes :** refaire les exemples sans copier-coller, puis expliquer a voix haute ce que fait chaque etape.
-
-## Reflexion personnelle
-
-1. Quelle notion vous semble deja familiere ? Donnez un exemple.
-2. Quelle notion devez-vous travailler en premier, et comment saurez-vous que vous l'avez comprise ?
-3. Quel message d'erreur ou quelle manipulation vous intimide le plus ?
-4. Refaites le questionnaire apres le parcours et comparez vos reponses, pas seulement votre score.
+</details>

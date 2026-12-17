@@ -1,0 +1,2 @@
+-- CRÉATION AUTONOME : le nom et le prix des trois produits les moins chers,
+--                     du moins cher au plus cher.

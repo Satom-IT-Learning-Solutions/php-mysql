@@ -1,14 +1,21 @@
+# Dépendances installées par Composer
+/vendor/
+
+# Réglages locaux et secrets : ne jamais commiter
+config.local.php
 .env
 .env.*
-!.env.example
-config/database.local.php
-*.sql
+
+# Sauvegardes de base de données et journaux
 *.sql.gz
+*.dump
 *.log
-/vendor/
+
+# Fichiers de cache des outils
+.phpunit.cache/
+.phpunit.result.cache
+
+# Fichiers système et d'éditeur
 .DS_Store
-suivi/etudiants.csv
-suivi/*.html
-suivi/*.csv
-!suivi/etudiants-exemple.csv
-!suivi/pilote-observations-exemple.csv
+Thumbs.db
+.idea/
