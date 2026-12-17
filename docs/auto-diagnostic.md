@@ -2,6 +2,36 @@
 
 Ce questionnaire aide a choisir les notions a revoir avant ou pendant le parcours. Il ne note pas la valeur d'un etudiant : repondez sans aide et choisissez « Je ne sais pas encore » si necessaire.
 
+## Indiquez votre confiance
+
+Pour guider vos revisions, indiquez votre niveau sans modifier votre score :
+
+| Theme | 1 - Je ne sais pas encore | 2 - J'ai besoin d'aide | 3 - Je peux faire avec un rappel | 4 - Je peux expliquer |
+|---|---|---|---|---|
+| HTML et fonctionnement Web | [ ] | [ ] | [ ] | [ ] |
+| Variables, conditions et boucles PHP | [ ] | [ ] | [ ] | [ ] |
+| Formulaires et echappement | [ ] | [ ] | [ ] | [ ] |
+| Tables, clefs et SQL | [ ] | [ ] | [ ] | [ ] |
+| PDO et requetes preparees | [ ] | [ ] | [ ] | [ ] |
+| Sessions et mots de passe | [ ] | [ ] | [ ] | [ ] |
+
+Cette indication est personnelle : elle sert a choisir les notions a revoir, pas a attribuer une note.
+
+## Tache pratique courte
+
+Sans copier une correction :
+
+1. Ecrivez en PHP trois valeurs : un nombre entier, un prix decimal et un booleen.
+2. Utilisez une condition pour afficher « stock disponible » uniquement si la quantite est strictement positive.
+3. Ecrivez une requete SQL qui selectionne les produits dont le prix est superieur ou egal a 10, tries du plus cher au moins cher.
+
+Verifiez par vous-meme :
+
+- [ ] Chaque valeur a un type adapte.
+- [ ] La condition utilise `> 0`.
+- [ ] La requete utilise `WHERE` et `ORDER BY`.
+- [ ] Vous pouvez expliquer une ligne de chaque reponse.
+
 ## Questions
 
 **1. Quel est le role principal de HTML ?**

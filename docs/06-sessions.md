@@ -21,6 +21,10 @@
 
 Cet exercice est pedagogique ; il ne constitue pas un systeme d'authentification pret pour la production. Une session identifie un navigateur, mais chaque page doit quand meme verifier que l'utilisateur a le droit d'effectuer l'action demandee.
 
+## Rappel des notions precedentes
+
+Reutilisez les protections des exercices precedents : chaque champ est valide cote serveur, chaque sortie HTML est echappee et chaque requete contenant une valeur utilisateur reste preparee. Une session ajoute un etat entre les requetes ; elle ne remplace ni la validation, ni l'autorisation, ni le controle HTTP.
+
 ## Criteres de reussite
 
 - La valeur de session est conservee entre les pages et les rechargements.
@@ -35,5 +39,14 @@ Cet exercice est pedagogique ; il ne constitue pas un systeme d'authentification
 3. Pourquoi regenerer l'identifiant de session apres une connexion ?
 4. Pourquoi `password_hash()` est-il prefere a un chiffrement reversible ou a un texte clair ?
 5. Que devrait verifier une page qui supprime un produit ?
+
+## Verification pratique et auto-reflexion
+
+- [ ] Une page protegee refuse un visiteur non connecte.
+- [ ] La session conserve un compteur ou un utilisateur identifie entre deux pages.
+- [ ] La deconnexion empeche l'acces direct puis retour arriere.
+- [ ] Vous pouvez expliquer le cycle : variable -> session -> verification d'autorisation.
+
+**Billet de sortie :** indiquez acquis, blocage, prochaine action, aide utilisée (aucune, IA, pair ou documentation) et niveau de confiance de 1 a 4.
 
 **Ressources :** [sessions PHP](https://www.php.net/manual/fr/book.session.php), [password_hash](https://www.php.net/manual/fr/function.password-hash.php).

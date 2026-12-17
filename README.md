@@ -1,6 +1,6 @@
 # Parcours PHP & MySQL - debutant
 
-Un parcours pratique, guide pas a pas, pour apprendre a construire une petite application web avec PHP et MySQL. Il complete les exercices PHP deja proposes en cours et accompagne les ressources de [W3Schools PHP](https://www.w3schools.com/php/default.asp).
+Un parcours pratique, guide pas a pas, pour apprendre a construire une petite application web avec PHP et MySQL. Il complete les exercices PHP déjà proposés en cours et accompagne les ressources de [W3Schools PHP](https://www.w3schools.com/php/default.asp) et de [codewars](https://www.codewars.com/collections/php-beginner). Ce cours donne accès à la certification officielle de [Oracle](https://www.mysql.com/fr/certification/).
 
 ## Objectifs
 
@@ -27,6 +27,23 @@ A la fin du parcours, vous pourrez :
 
 Les exercices sont progressifs : ils construisent ensemble une petite application de catalogue de produits. Les solutions completes ne sont pas fournies ; les criteres de reussite et indices servent a verifier votre travail sans court-circuiter l'apprentissage.
 
+## Format commun des exercices
+
+Chaque exercice suit huit moments :
+
+1. **Objectifs et prerequis** : savoir avant de commencer.
+2. **Prediction** : anticiper le resultat d'un court exemple.
+3. **Execution et observation** : lancer le programme ou la requete.
+4. **Investigation** : tracer, expliquer ou corriger.
+5. **Modification guidee** : adapter un exemple avec une aide detaillee.
+6. **Creation autonome** : realiser une petite variation sans solution complete.
+7. **Point de controle** : verifier un comportement observable avec des indices progressifs.
+8. **Bilan** : relever l'acquis, le blocage rencontre et la prochaine action.
+
+Les deux exercices pilotes [2. Bases du langage PHP](docs/02-bases-php.md) et [4. Concevoir et interroger une base MySQL](docs/04-mysql.md) utilisent deja ce format.
+
+Le pilote verifiable PHP est disponible dans `starters/ex-02/catalogue.php`. Lancez sa verification avec `./tests/check-ex-02.sh` depuis la racine du depot.
+
 ## Parcours
 
 | Etape | Sujet | Duree indicative |
@@ -47,6 +64,8 @@ Ce programme reprend les themes du cours : introduction et fonctions MySQL, conc
 
 Le [questionnaire avec bareme et pistes de revision](docs/auto-diagnostic.md) aide a reperer les sujets a travailler. Il ne remplace pas une evaluation validee par l'enseignant.
 
+L'evaluation formative comprend aussi une courte tache pratique, un niveau de confiance personnel pour chaque theme, des rappels brefs entre les exercices et une verification finale. Ces indications guident la revision : elles ne constituent pas une note.
+
 ## Ressources
 
 - [Tutoriel PHP W3Schools](https://www.w3schools.com/php/default.asp) — utilisez-le en parallele, surtout pour les syntaxes et petits exemples.
@@ -62,6 +81,33 @@ Le [questionnaire avec bareme et pistes de revision](docs/auto-diagnostic.md) ai
 - Echappez les donnees avant de les afficher dans une page HTML.
 - Ne publiez pas de fichier de configuration local, de sauvegarde de base, ni de dossier `vendor/`.
 - En cas d'erreur, lisez le message, identifiez l'etape qui echoue et notez la correction.
+
+## Usage transparent de l'IA
+
+- Une utilisation explicative est autorisee : demander une explication d'une erreur, comparer des approches ou faire préciser une notion.
+- Toute utilisation est a declarer dans le billet de sortie : outil ou pair utilise, objectif de l'aide et portion du travail concernee.
+- Ne confiez pas aveuglement un exercice entier a une IA : faites d'abord votre prediction, executez le starter, tracez les valeurs puis choisissez votre modification.
+- L'historique Git ne permet pas de determiner avec fiabilite qui a produit une ligne de code. Il n'est donc pas utilise comme preuve d'une faute ni comme score d'apprentissage.
+- La comprehension est evaluee par une explication orale ou ecrite, un debogage, une modification surprenante ou une question de cas limite.
+- Aucun detecteur de texte IA ne sera utilise. En cas de doute sur un resultat, l'enseignant proposera une discussion pour comprendre le raisonnement et les prochaines pistes de travail.
+- La soumission doit rester conforme aux regles annoncees par l'enseignant. Une aide sans declaration ou une solution recue sans comprehension n'est pas considérée comme une validation des acquis.
+
+## Copier le cours et suivre les jalons
+
+- Dans GitHub, utilisez **Use this template** pour creer votre copie individuelle. Si votre enseignant gere une organisation, il pourra aussi creer un depot prive depuis ce modele et vous donner acces.
+- Conservez le depot prive si les consignes de votre cours l'exigent ou si votre travail contient des informations confidentielles. Ne placez aucun secret, mot de passe ou donnée personnelle dans les fichiers, les issues ou les messages de commit.
+- Faites un commit aux jalons importants, puis envoyez-le avec `git push`.
+- Consultez l'onglet **Actions** pour lire le resultat du jalon `ex-02`. Chaque echec indique l'attendu, l'observe et la prochaine piste a verifier ; il ne fournit pas la solution complete.
+- Le nom commun `ex-02` permet a l'enseignant de reperer le resultat du jalon. Le nombre de commits et leur volume ne sont pas une mesure d'apprentissage.
+- Utilisez l'IA seulement selon les règles annoncees par l'enseignant. Indiquez dans votre billet de sortie toute aide utilisée (IA, pair ou documentation). Expliquez vos choix et sachez expliquer, déboguer ou adapter votre travail : l'historique Git ne permet pas d'évaluer seul la compréhension.
+
+## Suivi pédagogique
+
+L'enseignant peut partir d'une copie locale du fichier [suivi/etudiants-exemple.csv](suivi/etudiants-exemple.csv), renseigner uniquement les dépôts nécessaires et générer un rapport. La procédure, les colonnes attendues et les durées de conservation sont décrites dans [suivi/README.md](suivi/README.md).
+
+Le rapport utilise les résultats Actions associés au nom commun du jalon (`ex-02` pour le pilote). Il indique les acquis et les blocages, sans convertir les commits ou leur volume en note.
+
+Avant d'etendre le parcours, utilisez le [protocole du pilote](docs/pilote.md). Il explique comment tester les bases PHP, MySQL puis PDO/CRUD, collecter peu de données utiles et ajuster les consignes sans mesurer les participants par leur volume de commits.
 
 ## Exercices PHP complementaires
 

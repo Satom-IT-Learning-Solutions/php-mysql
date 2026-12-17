@@ -7,3 +7,8 @@ config/database.local.php
 *.log
 /vendor/
 .DS_Store
+suivi/etudiants.csv
+suivi/*.html
+suivi/*.csv
+!suivi/etudiants-exemple.csv
+!suivi/pilote-observations-exemple.csv

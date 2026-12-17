@@ -24,6 +24,10 @@
 
 Les parametres associent une valeur a une place reservee dans SQL ; ils evitent de traiter une saisie comme une partie de la commande SQL. Les requetes preparees ne remplacent pas la validation des donnees, les controles d'autorisation ou l'echappement de sortie HTML : ce sont des protections differentes.
 
+## Rappel des notions precedentes
+
+Comme dans l'exercice 3, distinguez **validation**, qui refuse une valeur invalide, et **echappement**, qui empeche son interpretation dans le HTML. Comme dans l'exercice 4, verifiez d'abord l'identifiant avec une lecture avant une modification SQL. Une requete preparee remplace la concatenation dangereuse, mais ne remplace aucune de ces autres protections.
+
 ## Criteres de reussite
 
 - La liste de produits vient de MySQL.
@@ -39,5 +43,13 @@ Les parametres associent une valeur a une place reservee dans SQL ; ils evitent 
 3. A quoi sert `fetchAll()` ? Que retourne `fetch()` si aucune ligne ne correspond ?
 4. Pourquoi ne doit-on pas publier un fichier de configuration qui contient un mot de passe ?
 5. Comment empecher de modifier ou supprimer un produit qui n'appartient pas a l'utilisateur connecte ? (La notion d'autorisation sera approfondie ensuite.)
+
+## Verification pratique et auto-reflexion
+
+- [ ] Une recherche avec apostrophe fonctionne sans modifier SQL.
+- [ ] L'identifiant vise par une modification ou suppression est verifie avec `SELECT` avant l'action.
+- [ ] Vous pouvez expliquer PDO, les parametres nommes et le role de `fetchAll()`.
+
+**Billet de sortie :** indiquez acquis, blocage, prochaine action, aide utilisée (aucune, IA, pair ou documentation) et niveau de confiance de 1 a 4.
 
 **Ressources :** [PDO](https://www.php.net/manual/fr/book.pdo.php), [PDO::prepare](https://www.php.net/manual/fr/pdo.prepare.php).

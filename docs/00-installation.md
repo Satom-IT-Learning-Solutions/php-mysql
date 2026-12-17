@@ -51,3 +51,10 @@ Le navigateur a demande une URL a Apache. Apache a transmis le fichier `.php` a 
 4. Quels indices permettent de savoir si le probleme vient d'Apache, de PHP ou de MySQL ?
 
 **Indice de depannage :** une page inaccessible peut indiquer qu'Apache est arrete ou que le port est occupe. Une erreur de connexion a phpMyAdmin concerne plutot MySQL. Distinguez les deux avant de modifier la configuration.
+
+## Verification pratique et auto-reflexion
+
+- [ ] Dans le navigateur, l'environnement affiche une page PHP executee localement.
+- [ ] Une erreur Apache, PHP ou MySQL peut etre rattachee au bon service.
+
+Notez votre acquis, le blocage rencontre et la prochaine action. Indiquez aussi votre confiance : 1 - pas encore, 2 - avec aide, 3 - avec un rappel, 4 - capable d'expliquer.

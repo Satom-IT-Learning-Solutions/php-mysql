@@ -1,0 +1,42 @@
+name: Verification PHP
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ex-02:
+    name: ex-02
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Verifier la syntaxe PHP
+        run: find starters tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Executer les tests du jalon ex-02
+        run: ./tests/check-ex-02.sh
+
+  suivi:
+    name: suivi
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Tester le rapport de suivi
+        run: python3 -m unittest -v tests/test_generer_suivi.py

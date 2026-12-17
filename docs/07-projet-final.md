@@ -51,6 +51,31 @@ Realisez un mini-catalogue de produits avec :
 - [ ] Les messages d'erreur ne devoilent pas d'informations techniques.
 - [ ] Aucune cle, mot de passe ou donnee personnelle n'est publiee.
 
+## Grille formative du projet
+
+Utilisez 0, 1 ou 2 pour chaque dimension : 0 = absent ou incorrect, 1 = partiel avec aide, 2 = fonctionne seul et peut etre explique. Cette grille fournit un feedback ; elle ne remplace pas l'evaluation du raisonnement ni la revue humaine.
+
+| Dimension | 0 | 1 | 2 |
+|---|---|---|---|
+| Fonctionnalites | Actions principales absentes | Certaines actions fonctionnent | Liste, recherche, creation, modification, suppression et deconnexion sont completes |
+| Validation des entrees | Donnees invalides acceptees | Validation partielle ou incoherente | Champ absent, vide, trop long et entree inhabituelle traites clairement |
+| Acces aux donnees | SQL non prepare ou erreur exposee | PDO fonctionne mais certains cas restent fragiles | PDO prepare, lecture correcte, modifications ciblees et erreurs discretes |
+| Securite | Mot de passe clair, sortie non echappee ou action sans autorisation | Une partie des protections est presente | Requetes preparees, echappement, hachage, session et autorisation verifies |
+| Explication | Principes difficiles a expliquer | Explication avec rappels | Parcours, decisions et limites expliques sans aide |
+| Capacite a corriger | Blocage persistant apres un message | Correction guidee avec aide | Erreur identifiee, test adapte et correction verifiee |
+
+Notez chaque dimension, puis choisissez une prochaine action sur le score le plus faible.
+
+## Auto-reflexion finale
+
+Avant la restitution, refaites rapidement un cas normal et un cas limite : par exemple un nom valide puis une entree vide ou contenant des caracteres HTML. Ensuite, notez :
+
+- une fonctionnalité que vous pouvez expliquer ;
+- une protection que vous pouvez adapter seul ;
+- un blocage restant et la prochaine action ;
+- l'aide utilisée (aucune, IA, pair ou documentation) et son rôle dans votre démarche ;
+- votre niveau de confiance de 1 a 4 pour chaque dimension de la grille.
+
 ## Questions de restitution
 
 1. Decrivez le trajet d'un formulaire depuis le navigateur jusqu'a la base puis le retour HTML.

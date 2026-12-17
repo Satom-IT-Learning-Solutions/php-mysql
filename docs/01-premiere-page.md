@@ -42,4 +42,11 @@ Ajoutez un message different selon que `$visites` vaut zero ou non. Reflechissez
 3. Pourquoi un fichier `.php` peut-il contenir du HTML ?
 4. A quel moment la fonction `date()` est-elle executee ?
 
+## Verification pratique et auto-reflexion
+
+- [ ] Je peux expliquer pourquoi une variable PHP affiche une valeur differente apres modification.
+- [ ] Je peux distinguer un affichage navigateur d'une erreur serveur.
+
+**Billet de sortie :** relevez l'acquis, le blocage rencontre, la prochaine action, l'aide utilisée (aucune, IA, pair ou documentation) et votre niveau de confiance de 1 a 4.
+
 **Ressource :** [W3Schools - PHP Introduction](https://www.w3schools.com/php/php_intro.asp) et [PHP Syntax](https://www.w3schools.com/php/php_syntax.asp).
